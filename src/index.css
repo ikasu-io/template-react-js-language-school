@@ -30,8 +30,21 @@
   --rule: #dfe3ec;
   --heading: 'Gelasio', Georgia, serif;
   --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* One colour per level, used by the stairs, the course list and the
+     course pages. */
+  --level-A1: #ffe36e;
+  --level-A2: #ffc46e;
+  --level-B1: #9fd3a8;
+  --level-B2: #8fbbe8;
+  --level-C1: #c3a8e6;
 }
+
+.level-A1 { --level: var(--level-A1); }
+.level-A2 { --level: var(--level-A2); }
+.level-B1 { --level: var(--level-B1); }
+.level-B2 { --level: var(--level-B2); }
+.level-C1 { --level: var(--level-C1); }
 
 *,
 *::before,
@@ -57,8 +70,9 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--heading);
-  font-weight: 700;
-  line-height: 1.15;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -74,30 +88,70 @@ a {
 }
 
 .container {
-  width: min(100% - 2 * var(--gutter), 72rem);
+  width: min(100% - 2 * var(--gutter), 78rem);
   margin-inline: auto;
 }
 
 .section {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+/* Sections are lessons in a textbook: "Lektion 1 — Five levels". The word
+   stays German on the English pages too. */
+.lesson {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lesson span:first-child {
+  font: italic 500 1.0625rem/1 var(--heading);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--margin);
+}
+
+.section-title {
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  max-width: 18ch;
 }
 
 /* A notebook page: a red margin line on the left of the heading. */
 .page-head {
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0 2rem;
+  display: grid;
+  gap: 1.25rem 3rem;
+  align-items: end;
+  padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--ink);
 }
 
 .page-head h1 {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  padding-left: 1.25rem;
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  line-height: 1.08;
+  padding-left: clamp(1rem, 2vw, 1.5rem);
   border-left: 4px solid var(--margin);
 }
 
 .page-head p {
-  max-width: 40rem;
-  margin: 1rem 0 0 1.25rem;
+  max-width: 36rem;
+  margin: 0;
   font-size: 1.1875rem;
   color: var(--ink-soft);
+}
+
+@media (min-width: 60rem) {
+  .page-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
 }
 
 .eyebrow {
@@ -126,6 +180,7 @@ a {
   font: 600 1rem/1.2 var(--body);
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .button:hover {

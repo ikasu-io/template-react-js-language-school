@@ -44,6 +44,8 @@ npm run preview  # serve dist/ locally
 | Teachers | `src/data/teachers.js` (name, languages); role and bio in `src/content/<language>/teachers.json` |
 | The placement quiz | `src/data/quiz.js` (questions, options, the right answer, the score per level) |
 | Name, address, e-mail, office hours | `src/data/site.js` |
+| Seats per class (the dots in the course list) | `classSize` in `src/data/site.js` |
+| The home page title and the grammar labels under its parts | `home.titleParts` in `src/locales/en.json` and `src/locales/de.json`: one entry per part, `<mark>` for the highlighter |
 | Discounts, the school's story | `src/content/<language>/school.json` |
 | Questions and answers | `src/content/<language>/faq.json` |
 | Navigation, buttons, headings, short page texts | `src/locales/en.json` and `src/locales/de.json` |

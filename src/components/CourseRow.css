@@ -1,0 +1,123 @@
+/* The timetable: one line per course, a fine rule between them. */
+.CourseList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.CourseRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem 8.5rem minmax(0, 1fr) 11rem 5.5rem 1.5rem;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.2s;
+}
+
+.CourseRow:hover {
+  background: color-mix(in srgb, var(--level) 22%, transparent);
+}
+
+.CourseRow p {
+  margin: 0;
+}
+
+.CourseRow-date {
+  display: grid;
+  line-height: 1;
+}
+
+.CourseRow-day {
+  font: 500 2.75rem/1 var(--heading);
+  font-variant-numeric: lining-nums;
+}
+
+.CourseRow-month {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.CourseRow-level {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.CourseRow-key {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--level);
+  font: 600 1rem/1 var(--heading);
+  color: var(--ink);
+}
+
+.CourseRow h3 {
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+}
+
+.CourseRow h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The whole line is the link's click area. */
+.CourseRow h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.CourseRow-main p {
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+}
+
+.CourseRow-price {
+  font: 600 1.5rem/1 var(--heading);
+  text-align: right;
+}
+
+.CourseRow-arrow {
+  font-size: 1.25rem;
+  transition: transform 0.2s;
+}
+
+.CourseRow:hover .CourseRow-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 64rem) {
+  .CourseRow {
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    gap: 0.75rem 1.25rem;
+    padding: 1.25rem 0;
+  }
+
+  .CourseRow-date {
+    grid-row: span 3;
+    align-self: start;
+  }
+
+  .CourseRow-level,
+  .CourseRow-main {
+    grid-column: 2 / -1;
+  }
+
+  .CourseRow-price {
+    grid-column: 3;
+  }
+
+  .CourseRow-arrow {
+    display: none;
+  }
+}

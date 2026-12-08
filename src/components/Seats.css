@@ -1,0 +1,35 @@
+.Seats {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.Seats-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.Seats-dots span {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.Seats-dots span.is-taken {
+  background: var(--ink);
+}
+
+.Seats.is-full .Seats-dots span {
+  border-color: var(--margin);
+  background: var(--margin);
+}
+
+.Seats-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2f6b3a;
+}
+
+.Seats.is-full .Seats-label {
+  color: var(--margin);
+}

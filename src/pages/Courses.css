@@ -1,14 +1,15 @@
 .Courses-filters {
-  display: grid;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 3rem;
+  margin-bottom: 2.5rem;
 }
 
 .Courses-filters fieldset {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -16,34 +17,38 @@
 
 .Courses-filters legend {
   float: left;
-  min-width: 4.5rem;
-  margin-right: 0.5rem;
+  margin-right: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 .Courses-filters button {
-  padding: 0.4rem 0.9rem;
-  border: 1.5px solid var(--ink);
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid var(--rule);
   border-radius: 999px;
-  background: #fff;
+  background: transparent;
   color: var(--ink);
   font: 600 0.9375rem/1.2 var(--body);
   cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.Courses-filters button:hover {
+  border-color: var(--ink);
 }
 
 .Courses-filters button[aria-pressed='true'] {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
 }
 
-.Courses-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: 1.25rem;
-}
-
 .Courses-empty {
-  padding: 1.5rem;
-  border: 2px dashed var(--rule);
+  padding: 2rem 0;
+  border-top: 2px solid var(--ink);
+  font: italic 400 1.375rem/1.4 var(--heading);
   color: var(--ink-soft);
 }

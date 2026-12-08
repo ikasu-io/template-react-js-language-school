@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
-import CourseCard from '../components/CourseCard';
+import { Link, useLocation } from 'react-router-dom';
+import CourseRow from '../components/CourseRow';
 import { useContent } from '../content';
 import quiz, { levelForScore } from '../data/quiz';
 import useLocalePath from '../hooks/useLocalePath';
@@ -16,8 +16,11 @@ function Placement() {
   usePageTitle(t('placement.pageTitle'), t('placement.description'));
   const to = useLocalePath();
   const levels = useContent('levels');
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState([]);
+  // The home page lets people answer the first question there; that answer
+  // arrives with the link, and the quiz goes on from question two.
+  const { state } = useLocation();
+  const [answers, setAnswers] = useState(() => (Number.isInteger(state?.first) ? [state.first] : []));
+  const [step, setStep] = useState(answers.length);
   const done = step === quiz.length;
 
   function answer(index) {
@@ -55,11 +58,11 @@ function Placement() {
         {matching.length > 0 && (
           <>
             <h2 className="Placement-subtitle">{t('placement.coursesAt', { level: levelKey })}</h2>
-            <div className="Placement-courses">
+            <ul className="CourseList">
               {matching.map((course) => (
-                <CourseCard key={course.id} course={course} />
+                <CourseRow key={course.id} course={course} />
               ))}
-            </div>
+            </ul>
           </>
         )}
         <p className="Placement-note">

@@ -5,6 +5,8 @@ const site = {
   fullName: 'Satzbau Sprachschule',
   url: 'https://satzbau.example',
   email: 'hallo@satzbau.example',
+  // Seats in every class; the course list draws one dot per seat.
+  classSize: 10,
   address: {
     street: 'Lindenhof 3', // the floor is in src/locales (site.floor)
     postcode: '07999',

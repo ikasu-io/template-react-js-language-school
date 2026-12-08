@@ -1,10 +1,9 @@
 .Placement-card {
-  max-width: 44rem;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  max-width: 48rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
   background: #fff;
   border: 2px solid var(--ink);
-  border-radius: 0.5rem;
-  box-shadow: 8px 8px 0 var(--sky);
+  box-shadow: 10px 10px 0 var(--highlighter);
 }
 
 .Placement-progress {
@@ -32,8 +31,8 @@
 }
 
 .Placement-question {
-  margin: 1.75rem 0;
-  font-size: clamp(1.5rem, 3.5vw, 2.125rem);
+  margin: 2rem 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
 }
 
 .Placement-gap {
@@ -50,18 +49,20 @@
 }
 
 .Placement-options button {
-  min-width: 7rem;
-  padding: 0.75rem 1.25rem;
+  min-width: 7.5rem;
+  padding: 0.8rem 1.4rem;
   border: 2px solid var(--ink);
-  border-radius: 0.4rem;
-  background: var(--paper);
+  border-radius: 999px;
+  background: transparent;
   color: var(--ink);
-  font: 700 1.125rem/1.2 var(--heading);
+  font: 600 1.25rem/1.2 var(--heading);
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .Placement-options button:hover {
-  background: var(--highlighter);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .Placement-skip {
@@ -83,12 +84,6 @@
 .Placement-subtitle {
   margin: 1rem 0 1.25rem;
   font-size: 1.625rem;
-}
-
-.Placement-courses {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: 1.25rem;
 }
 
 .Placement-note {

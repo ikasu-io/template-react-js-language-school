@@ -39,9 +39,23 @@
   },
   "placesLeft_one": "{{count}} place left",
   "placesLeft_other": "{{count}} places left",
+  "lesson": "Lektion {{n}}",
   "home": {
     "eyebrow": "German school in {{city}} · since 2015",
-    "title": "German for people who <mark>live here now</mark>.",
+    "titleParts": [
+      {
+        "text": "German",
+        "label": "Subjekt"
+      },
+      {
+        "text": "for people",
+        "label": "Ergänzung"
+      },
+      {
+        "text": "who <mark>live here now</mark>.",
+        "label": "Relativsatz"
+      }
+    ],
     "lead": "Small classes from A1 to C1, in the mornings, evenings or online, with teachers who moved countries themselves and know which words you need first.",
     "findLevel": "Find your level in 3 minutes",
     "seeCourses": "See all courses",
@@ -59,6 +73,8 @@
     "quote": "“{{text}}”",
     "quizTitle": "Not sure where to start?",
     "quizText": "Ten questions, no sign-up, a level and the right courses at the end.",
+    "quizTry": "Try the first one right here:",
+    "quizStep": "Question 1 of {{total}}",
     "quizButton": "Take the placement quiz"
   },
   "courses": {

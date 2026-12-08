@@ -1,33 +1,52 @@
 .Footer {
-  margin-top: 4rem;
+  margin-top: clamp(4rem, 8vw, 6rem);
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
+  overflow: hidden;
   background: var(--ink);
   color: #d9deea;
 }
 
+/* After a full-colour band (the quiz on the home page) no gap. */
+main:has(> .Home-quiz:last-child) + .Footer {
+  margin-top: 0;
+}
+
 .Footer a {
+  color: #fff;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+}
+
+.Footer a:hover {
+  text-decoration-color: var(--highlighter);
+}
+
+.Footer-tagline {
+  max-width: 20ch;
+  margin: 0;
+  font: italic 400 clamp(2rem, 4vw, 3.25rem)/1.15 var(--heading);
   color: #fff;
 }
 
 .Footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
-  padding-block: 3rem 2rem;
-}
-
-.Footer-name {
-  font: 700 1.75rem/1.1 var(--heading);
-  color: #fff;
-}
-
-.Footer-tagline {
-  margin-top: 0.5rem;
-  font-style: italic;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
 }
 
 .Footer address {
   font-style: normal;
   line-height: 1.7;
+}
+
+.Footer-grid p {
+  margin: 0;
+}
+
+.Footer-mail {
+  font: 500 1.25rem/1.4 var(--heading);
 }
 
 .Footer-links {
@@ -38,9 +57,22 @@
   list-style: none;
 }
 
+/* The school's name across the whole width, cut off at the bottom like a
+   word running off the page. */
+.Footer-wordmark {
+  margin: clamp(3rem, 6vw, 5rem) 0 0;
+  font: 600 clamp(5rem, 21vw, 19rem)/0.8 var(--heading);
+  letter-spacing: -0.02em;
+  color: var(--highlighter);
+  white-space: nowrap;
+}
+
 .Footer-bottom {
+  position: relative;
+  margin: 0;
   padding-block: 1.25rem 1.75rem;
-  border-top: 1px solid rgb(255 255 255 / 0.15);
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  background: var(--ink);
   font-size: 0.875rem;
 }
 

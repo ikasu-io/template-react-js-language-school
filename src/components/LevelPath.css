@@ -1,62 +1,77 @@
 .LevelPath {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 2.5rem 0 0;
+  gap: 0 clamp(0.75rem, 1.5vw, 1.25rem);
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
   padding: 0;
   list-style: none;
-  counter-reset: none;
 }
 
 .LevelPath li {
-  position: relative;
-  padding: 1.25rem 1rem 1rem;
-  border-top: 3px dotted var(--ink);
-}
-
-.LevelPath li.is-current {
-  background: var(--highlighter);
-}
-
-.LevelPath-step {
-  position: absolute;
-  top: -0.8rem;
-  left: 1rem;
   display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.75rem;
-  font-weight: 700;
+  grid-template-rows: 16rem auto 1fr;
+}
+
+/* The step: a block in the level's colour, one fifth higher each time. */
+.LevelPath-step {
+  align-self: end;
+  display: flex;
+  align-items: flex-start;
+  height: calc(var(--step) * 20%);
+  padding: 0.9rem 1rem;
+  background: var(--level);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.25s;
+  transform-origin: bottom;
+}
+
+.LevelPath-step:hover {
+  transform: scaleY(1.04);
 }
 
 .LevelPath-key {
-  display: block;
-  font: 700 2.25rem/1 var(--heading);
-  text-decoration: none;
-}
-
-.LevelPath-key:hover {
-  color: var(--margin);
+  font: 500 clamp(2rem, 3vw, 2.75rem)/1 var(--heading);
 }
 
 .LevelPath-name {
   display: block;
-  margin-top: 0.25rem;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--ink);
   font-weight: 700;
 }
 
 .LevelPath p {
-  margin: 0.5rem 0 0;
+  margin: 0.4rem 0 0;
   font-size: 0.9375rem;
   color: var(--ink-soft);
 }
 
+/* On a phone the stairs lie down: bars getting longer. */
 @media (max-width: 56rem) {
   .LevelPath {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .LevelPath li {
+    grid-template-rows: auto;
+  }
+
+  .LevelPath-step {
+    width: calc(var(--step) * 20%);
+    min-width: 5rem;
+    height: auto;
+    padding: 0.6rem 0.9rem;
+    transform-origin: left;
+  }
+
+  .LevelPath-step:hover {
+    transform: scaleX(1.04);
+  }
+
+  .LevelPath-name {
+    margin-top: 0.75rem;
   }
 }

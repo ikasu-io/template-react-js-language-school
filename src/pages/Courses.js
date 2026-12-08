@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
-import CourseCard from '../components/CourseCard';
+import CourseRow from '../components/CourseRow';
 import levels from '../data/levels';
 import usePageTitle from '../hooks/usePageTitle';
 import { FORMATS, upcomingCourses } from '../utils/courses';
@@ -66,11 +66,11 @@ function Courses() {
 
       <h2 className="visually-hidden">{t('courses.listTitle')}</h2>
       {shown.length > 0 ? (
-        <div className="Courses-grid">
+        <ul className="CourseList">
           {shown.map((course) => (
-            <CourseCard key={course.id} course={course} />
+            <CourseRow key={course.id} course={course} />
           ))}
-        </div>
+        </ul>
       ) : (
         <p className="Courses-empty">{t('courses.empty')}</p>
       )}

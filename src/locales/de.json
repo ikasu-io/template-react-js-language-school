@@ -39,9 +39,23 @@
   },
   "placesLeft_one": "Noch {{count}} Platz frei",
   "placesLeft_other": "Noch {{count}} Plätze frei",
+  "lesson": "Lektion {{n}}",
   "home": {
     "eyebrow": "Sprachschule in {{city}} · seit 2015",
-    "title": "Deutsch für alle, die <mark>jetzt hier leben</mark>.",
+    "titleParts": [
+      {
+        "text": "Deutsch",
+        "label": "Subjekt"
+      },
+      {
+        "text": "für alle,",
+        "label": "Ergänzung"
+      },
+      {
+        "text": "die <mark>jetzt hier leben</mark>.",
+        "label": "Relativsatz – Verb am Ende!"
+      }
+    ],
     "lead": "Kleine Gruppen von A1 bis C1, morgens, abends oder online – mit Lehrkräften, die selbst einmal in ein anderes Land gezogen sind und wissen, welche Wörter du zuerst brauchst.",
     "findLevel": "In 3 Minuten dein Niveau finden",
     "seeCourses": "Alle Kurse ansehen",
@@ -59,6 +73,8 @@
     "quote": "„{{text}}“",
     "quizTitle": "Du weißt nicht, wo du anfangen sollst?",
     "quizText": "Zehn Fragen, keine Anmeldung – am Ende stehen dein Niveau und die passenden Kurse.",
+    "quizTry": "Probier die erste gleich hier:",
+    "quizStep": "Frage 1 von {{total}}",
     "quizButton": "Zum Einstufungstest"
   },
   "courses": {

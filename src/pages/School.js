@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import Faq from '../components/Faq';
+import Lesson from '../components/Lesson';
 import Photo from '../components/Photo';
 import { useContent } from '../content';
 import teachers from '../data/teachers';
@@ -24,12 +25,12 @@ function School() {
 
       <div className="container School-photos">
         <Photo name="courtyard" eager sizes="(min-width: 60rem) 44rem, 100vw" className="School-wide" />
-        <Photo name="notebooks" eager sizes="(min-width: 60rem) 26rem, 100vw" />
+        <Photo name="notebooks" sizes="(min-width: 60rem) 26rem, 100vw" />
       </div>
 
       <section className="section container">
-        <p className="eyebrow">{t('school.teachersEyebrow')}</p>
-        <h2 className="School-title">{t('school.teachersTitle')}</h2>
+        <Lesson n={1}>{t('school.teachersEyebrow')}</Lesson>
+        <h2 className="section-title">{t('school.teachersTitle')}</h2>
         <ul className="School-teachers">
           {teachers.map((teacher) => (
             <li key={teacher.id}>
@@ -50,8 +51,8 @@ function School() {
       <section className="section School-discounts">
         <div className="container School-discounts-grid">
           <div>
-            <p className="eyebrow">{t('school.pricesEyebrow')}</p>
-            <h2 className="School-title">{t('school.pricesTitle')}</h2>
+            <Lesson n={2}>{t('school.pricesEyebrow')}</Lesson>
+            <h2 className="section-title">{t('school.pricesTitle')}</h2>
           </div>
           <ul>
             {school.discounts.map((discount) => (
@@ -63,8 +64,8 @@ function School() {
 
       <section className="section container School-faq">
         <div>
-          <p className="eyebrow">{t('school.faqEyebrow')}</p>
-          <h2 className="School-title">{t('school.faqTitle')}</h2>
+          <Lesson n={3}>{t('school.faqEyebrow')}</Lesson>
+          <h2 className="section-title">{t('school.faqTitle')}</h2>
           <Photo name="whiteboard-hands" sizes="(min-width: 60rem) 22rem, 100vw" className="School-faq-photo" />
         </div>
         <Faq />

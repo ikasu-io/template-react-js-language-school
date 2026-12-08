@@ -1,5 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
+import Seats from '../components/Seats';
 import { useContent } from '../content';
 import site from '../data/site';
 import useLocalePath from '../hooks/useLocalePath';
@@ -36,7 +37,7 @@ function CourseDetail() {
   );
 
   return (
-    <div className="container CourseDetail">
+    <div className={`container CourseDetail level-${course.level}`}>
       <p className="CourseDetail-back">
         <Link to={to('/courses')}>{t('course.back')}</Link>
       </p>
@@ -106,14 +107,18 @@ function CourseDetail() {
           <p>{t('course.priceNote')}</p>
           {course.places > 0 ? (
             <>
-              <p className="CourseDetail-places">{t('placesLeft', { count: course.places })}</p>
+              <div className="CourseDetail-places">
+                <Seats places={course.places} label={t('placesLeft', { count: course.places })} />
+              </div>
               <a className="button" href={`mailto:${site.email}?subject=${subject}`}>
                 {t('course.ask')}
               </a>
             </>
           ) : (
             <>
-              <p className="CourseDetail-places is-full">{t('course.full')}</p>
+              <div className="CourseDetail-places">
+                <Seats places={0} label={t('course.full')} />
+              </div>
               <a className="button is-light" href={`mailto:${site.email}?subject=${subject}`}>
                 {t('course.waitingList')}
               </a>
